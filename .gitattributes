@@ -1,5 +1,4 @@
 * text=auto
-*.cpp text eol=crlf
 *.inc text eol=crlf
 *.sln text eol=crlf
 *.vcxproj text eol=crlf
