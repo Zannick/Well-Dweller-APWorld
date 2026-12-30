@@ -114,13 +114,29 @@ STARTING_TENT = tent_item_name("AN_04", "Night Garden")
 # Region a tent puts you in when you teleport there (outer part of the area, so the logic never assumes
 # more than the tent gives). Castle tents are left out of the logic until their side is known.
 TENT_REGION = {
-    "AB": "The Bog", "AD": "Gravenvalley", "AE": "The Depths", "AF": "Autumn Forest", "AG": "Lookout Tower",
-    "AH": "Hunter's Cabin", "AK": "The Docks", "AL": "Midnight Drench", "AN": "Night Garden", "AP": "The Drains",
-    "AT": "Burial Vault", "AU": "Dollmaker's House", "AW": "Webdrench Inn",
+    "AB": "The Bog",
+    "AD": "Gravenvalley",
+    "AE": "The Depths",
+    "AF": "Autumn Forest",
+    "AG": "Lookout Tower",
+    "AH": "Hunter's Cabin",
+    "AK": "The Docks",
+    "AL": "Midnight Drench",
+    "AN": "Night Garden",
+    "AP": "The Drains",
+    "AT": "Burial Vault",
+    "AU": "Dollmaker's House",
+    "AW": "Webdrench Inn",
 }
 # Tents that sit in a deeper part of their area than the area's first region.
-TENT_ROOM_REGION = {"AP_31": "Drains Depths", "AC_33": "Desiccated Castle AC_33", "AN_14": "Night Garden Lower", "AN_27": "Night Garden Upper",
-                    "AW_01": "Webdrench Inn Lower", "AW_27": "Webdrench Inn Lower"}   # the East elevator part side, below the Wind Ride gaps
+TENT_ROOM_REGION = {
+    "AP_31": "Drains Depths",
+    "AC_33": "Desiccated Castle AC_33",
+    "AN_14": "Night Garden Lower",
+    "AN_27": "Night Garden Upper",
+    "AW_01": "Webdrench Inn Lower",
+    "AW_27": "Webdrench Inn Lower",   # the East elevator part side, below the Wind Ride gaps
+}
 # The lower Night Garden (towards the Groundskeeper, Hunter's Cabin and the Drains) is behind the gate that the
 # AN_06 lever opens. With lever items that gate needs "Lever: Night Garden (AN_06)".
 NG_LOWER_ROOMS = {"AN_08", "AN_09", "AN_10", "AN_11", "AN_12", "AN_13", "AN_14", "AN_16", "AN_17", "AN_18", "AN_23",
@@ -240,13 +256,38 @@ VANILLA_SHOP_COSTS = [250, 350, 450, 550, 600, 800, 250, 750, 2000]
 # Estimated currency (at 1x) a normal pass through each region gives: enemies and vessels. Placeholder values until
 # currency_log.txt from test runs gives real numbers (kept low on purpose until then). The logic counts all of the regions you can reach.
 CURRENCY_ESTIMATE: dict[str, int] = {
-    "Night Garden": 150, "Night Garden East": 75, "Night Garden Upper": 125, "Night Garden Lower": 150,
-    "Hunter's Cabin": 75, "Hunter's Cabin Upper": 75, "The Bog": 125, "Bog Interior": 125,
-    "Gravenvalley": 125, "Gravenvalley Interior": 125, "Gravenvalley Witch Burning": 0, "The Drains": 125,
-    "Drains Depths": 125, "Midnight Drench": 100, "Midnight Drench West": 50, "Desiccated Castle West": 125, "Desiccated Castle East": 125,
-    "Desiccated Castle Lower": 25, "Desiccated Castle Inner": 100, "The Docks": 125, "Whisper's Hut": 0, "The Depths": 125, "Autumn Forest": 150,
-    "Forest King": 50, "Lookout Tower": 125, "Dollmaker's House": 125, "Burial Vault": 125, "Webdrench Inn": 125, "Webdrench Inn Lower": 50,
-    "Queen's Castle": 150, "Queen's Throne": 0, "Queen's Chamber": 0,
+    "Night Garden": 150,
+    "Night Garden East": 75,
+    "Night Garden Upper": 125,
+    "Night Garden Lower": 150,
+    "Hunter's Cabin": 75,
+    "Hunter's Cabin Upper": 75,
+    "The Bog": 125,
+    "Bog Interior": 125,
+    "Gravenvalley": 125,
+    "Gravenvalley Interior": 125,
+    "Gravenvalley Witch Burning": 0,
+    "The Drains": 125,
+    "Drains Depths": 125,
+    "Midnight Drench": 100,
+    "Midnight Drench West": 50,
+    "Desiccated Castle West": 125,
+    "Desiccated Castle East": 125,
+    "Desiccated Castle Lower": 25,
+    "Desiccated Castle Inner": 100,
+    "The Docks": 125,
+    "Whisper's Hut": 0,
+    "The Depths": 125,
+    "Autumn Forest": 150,
+    "Forest King": 50,
+    "Lookout Tower": 125,
+    "Dollmaker's House": 125,
+    "Burial Vault": 125,
+    "Webdrench Inn": 125,
+    "Webdrench Inn Lower": 50,
+    "Queen's Castle": 150,
+    "Queen's Throne": 0,
+    "Queen's Chamber": 0,
 }
 CURRENCY_SHARE = 1.0
 for i, item in enumerate(SHOP):
@@ -264,16 +305,28 @@ for i in range(FORGE_STEPS):
     # comes from the multiworld as a "Trinket Upgrade" item)
     _named(300 + i, f"Forge: Upgrade {i + 1}", "Night Garden", "Forge", (f"tokens{i + 1}", "upgradable", "tentexit"))
 # Abilities to beat each time trial (player reports), on top of reaching it.
-TIME_TRIAL_TAGS = {"Night Garden": ("alts:climb+wsling|climb+sling|soar+hover",), "Desiccated Castle": ("climb_sh",),
-                   "Gravenvalley": ("alts:climb+sling|climb+wsling",),
-                   "Hunter's Cabin": ("alts:climb+sling|climb+wsling|climb+hover",),
-                   "Autumn Forest": ("hover",)}
+TIME_TRIAL_TAGS = {
+    "Night Garden": ("alts:climb+wsling|climb+sling|soar+hover",),
+    "Desiccated Castle": ("climb_sh",),
+    "Gravenvalley": ("alts:climb+sling|climb+wsling",),
+    "Hunter's Cabin": ("alts:climb+sling|climb+wsling|climb+hover",),
+    "Autumn Forest": ("hover",),
+}
 TIME_TRIAL_AREAS = ["The Bog", "Night Garden", "Gravenvalley", "Desiccated Castle", "Midnight Drench",
                     "The Docks", "Hunter's Cabin", "Autumn Forest", "Dollmaker's House", "The Drains"]
-TIME_TRIAL_REGION = {"The Bog": "Bog Interior", "Night Garden": "Night Garden", "Gravenvalley": "Gravenvalley Interior",
-                     "Desiccated Castle": "Desiccated Castle Inner", "Midnight Drench": "Midnight Drench",
-                     "The Docks": "The Docks", "Hunter's Cabin": "Hunter's Cabin Upper", "Autumn Forest": "Autumn Forest",
-                     "Dollmaker's House": "Dollmaker's House", "The Drains": "Drains Depths"}
+TIME_TRIAL_REGION = {
+    "The Bog": "Bog Interior",
+    "Night Garden": "Night Garden",
+    "Gravenvalley": "Gravenvalley Interior",
+    "Desiccated Castle": "Desiccated Castle Inner",
+    "Midnight Drench": "Midnight Drench",
+    "The Docks": "The Docks",
+    "Hunter's Cabin":
+    "Hunter's Cabin Upper",
+    "Autumn Forest": "Autumn Forest",
+    "Dollmaker's House": "Dollmaker's House",
+    "The Drains": "Drains Depths",
+}
 for i, area in enumerate(TIME_TRIAL_AREAS):
     _named(400 + i, f"{area}: Time Trial", TIME_TRIAL_REGION[area], "Time Trials",
            TIME_TRIAL_TAGS.get(area, ()))
@@ -290,35 +343,73 @@ TRIAL_REWARDS: dict[str, tuple[str, ...]] = {
     "The Drains": ("The Drains: Fish Hook", "The Drains: Vessel (AP_24 #1)", "The Drains: Vessel (AP_24 #2)"),
 }
 # every check in these rooms belongs to that area's time trial (Night Garden: also the AN_22 vessel outside the gate)
-TRIAL_ROOMS = {"The Bog": "AB_31", "Gravenvalley": "AD_26", "Night Garden": "AN_22", "Desiccated Castle": "AC_16",
-               "Midnight Drench": "AL_26", "The Docks": "AK_28", "Dollmaker's House": "AU_15"}
+TRIAL_ROOMS = {
+    "The Bog": "AB_31",
+    "Gravenvalley": "AD_26",
+    "Night Garden": "AN_22",
+    "Desiccated Castle": "AC_16",
+    "Midnight Drench": "AL_26",
+    "The Docks": "AK_28",
+    "Dollmaker's House": "AU_15",
+}
 
 # Region for pickups by area (conservative interiors, see rules.py).
 AREA_REGION = {
-    "The Well": "The Well", "Night Garden": "Night Garden", "Hunter's Cabin": "Hunter's Cabin Upper",
-    "The Bog": "Bog Interior", "Gravenvalley": "Gravenvalley Interior", "The Drains": "Drains Depths",
-    "Midnight Drench": "Midnight Drench", "Desiccated Castle": "Desiccated Castle Inner",
-    "The Docks": "The Docks", "The Depths": "The Depths", "Autumn Forest": "Autumn Forest",
-    "Lookout Tower": "Lookout Tower", "Dollmaker's House": "Dollmaker's House", "Burial Vault": "Burial Vault",
-    "Webdrench Inn": "Webdrench Inn", "Queen's Castle": "Queen's Castle",
+    "The Well": "The Well",
+    "Night Garden": "Night Garden",
+    "Hunter's Cabin": "Hunter's Cabin Upper",
+    "The Bog": "Bog Interior",
+    "Gravenvalley": "Gravenvalley Interior",
+    "The Drains": "Drains Depths",
+    "Midnight Drench": "Midnight Drench",
+    "Desiccated Castle": "Desiccated Castle Inner",
+    "The Docks": "The Docks",
+    "The Depths": "The Depths",
+    "Autumn Forest": "Autumn Forest",
+    "Lookout Tower": "Lookout Tower",
+    "Dollmaker's House": "Dollmaker's House",
+    "Burial Vault": "Burial Vault",
+    "Webdrench Inn": "Webdrench Inn",
+    "Queen's Castle": "Queen's Castle",
 }
 # AP_06/AP_16: Drains rooms before the AP_08 gap; r_Well3: bottom of the Well (chase, Drains or Bog side)
-ROOM_REGION = {"AP_06": "The Drains", "AP_16": "The Drains", "r_Well3": "The Bog", "AC_33": "Desiccated Castle AC_33",
-               # Midnight Drench west of the castle: only reached with the Drains elevator
-               **{f"AL_0{i}": "Midnight Drench West" for i in range(1, 9)},
-               # Hunter's Cabin rooms reached with only the Matchstick
-               "AH_02": "Hunter's Cabin", "AH_08": "Hunter's Cabin", "AH_10": "Hunter's Cabin", "AH_11": "Hunter's Cabin"}
+ROOM_REGION = {
+    "AP_06": "The Drains",
+    "AP_16": "The Drains",
+    "r_Well3": "The Bog",
+    "AC_33": "Desiccated Castle AC_33",
+    # Midnight Drench west of the castle: only reached with the Drains elevator
+    **{f"AL_0{i}": "Midnight Drench West" for i in range(1, 9)},
+    # Hunter's Cabin rooms reached with only the Matchstick
+    "AH_02": "Hunter's Cabin",
+    "AH_08": "Hunter's Cabin",
+    "AH_10": "Hunter's Cabin",
+    "AH_11": "Hunter's Cabin"}
 # Night Garden rooms walked with only the Matchstick in early test runs; other Night Garden rooms
 # need at least Climb until their exact gates are known.
 NIGHT_GARDEN_EARLY = {"AN_01", "AN_02", "AN_03", "AN_04", "AN_05", "AN_06", "AN_08", "AN_09", "AN_10",
                       "AN_11", "AN_12", "AN_13", "AN_14", "AN_16", "AN_17", "AN_18", "AN_Boss"}
-LOOTER_ROOMS = {"AD_39": (), "AC_40": ("vert",), "AP_35": ("windride_or_vert",), "AB_42": ("vert",)}
-FLIGHT_ROOMS = {"AG_11": "flight0", "AG_17": "flight1", "AG_24": "flight2"}
+LOOTER_ROOMS = {
+    "AD_39": (),
+    "AC_40": ("vert",),
+    "AP_35": ("windride_or_vert",),
+    "AB_42": ("vert",),
+}
+FLIGHT_ROOMS = {
+    "AG_11": "flight0",
+    "AG_17": "flight1",
+    "AG_24": "flight2",
+}
 
 # Night Garden locations whose exact needs are known (no blanket Climb).
-NG_EXACT = {"Night Garden: Trinket Slot (AN_28)", "Night Garden: Trinket Slot (AN_30)", "Night Garden: Big Vessel (AN_22)",
-            "Night Garden: Big Vessel (AN_24)", "Night Garden: Workshop Token (AN_50)",
-            "Night Garden: Trinket Slot (AN_20)"}   # the Slingshot is enough (its own "height" tag)
+NG_EXACT = {
+    "Night Garden: Trinket Slot (AN_28)",
+    "Night Garden: Trinket Slot (AN_30)",
+    "Night Garden: Big Vessel (AN_22)",
+    "Night Garden: Big Vessel (AN_24)",
+    "Night Garden: Workshop Token (AN_50)",
+    "Night Garden: Trinket Slot (AN_20)",   # the Slingshot is enough (its own "height" tag)
+}
 # Per-location extra rules found in testing.
 LOCATION_TAGS: dict[str, tuple[str, ...]] = {
     "Night Garden: Spirit (AN_14)": ("height",),   # out of reach from the AN_14 tent floor
@@ -332,15 +423,19 @@ LOCATION_TAGS: dict[str, tuple[str, ...]] = {
     "Night Garden: Trinket Slot (AN_30)": ("hover",),
     "Night Garden: Workshop Token (AN_50)": ("climb_plus", "frogspa"),   # inside the frog spa
     # unreachable with no movement abilities, same as the AN_12 lever
-    "Night Garden: Combat Room (AN_12)": ("height",), "Night Garden: Spirit (AN_12)": ("height",),
+    "Night Garden: Combat Room (AN_12)": ("height",),
+    "Night Garden: Spirit (AN_12)": ("height",),
     # high up in the tent room
     "Night Garden: Vessel (AN_04)": ("climb_sw",),
     # behind the door the Night Garden time trial opens
-    "Night Garden: Vessel (AN_22 #1)": ("climb_plus",), "Night Garden: Vessel (AN_22 #2)": ("climb_plus",),
-    "Night Garden: Vessel (AN_22 #3)": ("climb_plus",), "Night Garden: Big Vessel (AN_22)": ("endless_hover",),
+    "Night Garden: Vessel (AN_22 #1)": ("climb_plus",),
+    "Night Garden: Vessel (AN_22 #2)": ("climb_plus",),
+    "Night Garden: Vessel (AN_22 #3)": ("climb_plus",),
+    "Night Garden: Big Vessel (AN_22)": ("endless_hover",),
     "Night Garden: Trinket Slot (AN_22)": ("climb_plus",),
     # Bog rooms left of the Well (a tight jump with Climb alone is not counted)
-    "The Bog: Big Vessel (AB_46)": ("climb_plus",), "The Bog: Vessel (AB_46)": ("climb_plus",),
+    "The Bog: Big Vessel (AB_46)": ("climb_plus",),
+    "The Bog: Vessel (AB_46)": ("climb_plus",),
     "The Bog: Vessel (AB_30)": ("climb_plus",),
     "Gravenvalley: Trinket Slot (AD_24)": ("climb_ws",),          # Climb + Slingshot is not enough
     "Hunter's Cabin: Trinket (AH_05)": ("alts:sling|soar|wsling+hover",),   # the Slingshot (intended), Soar, or Wall Sling + Hover
@@ -379,14 +474,18 @@ LOCATION_TAGS: dict[str, tuple[str, ...]] = {
     "Dollmaker's House: Spirit (AU_04)": ("hover_climb_ws",),
     "Gravenvalley: Workshop Token (AD_01)": ("climb_hover_sw",),   # Climb + Hover + Slingshot or Wall Sling, or Soar
     # Docks movement puzzle: Climb + Hover + Slingshot (Wall Sling won't do), or Soar
-    "The Docks: Lever (AK_30)": ("climb_s_hover",), "The Docks: Pearl (AK_31)": ("climb_s_hover",),
-    "The Docks: Postage Stamp": ("climb_s_hover",), "The Docks: Trinket Slot (AK_28)": ("climb_s_hover",),
-    "The Docks: Vessel (AK_28 #1)": ("climb_s_hover",), "The Docks: Vessel (AK_28 #2)": ("climb_s_hover",),
+    "The Docks: Lever (AK_30)": ("climb_s_hover",),
+    "The Docks: Pearl (AK_31)": ("climb_s_hover",),
+    "The Docks: Postage Stamp": ("climb_s_hover",),
+    "The Docks: Trinket Slot (AK_28)": ("climb_s_hover",),
+    "The Docks: Vessel (AK_28 #1)": ("climb_s_hover",),
+    "The Docks: Vessel (AK_28 #2)": ("climb_s_hover",),
     "The Drains: Trinket Slot (AP_18)": ("soar",),                 # not with Climb + Hover; other combos unclear
     "Gravenvalley: Page (The Witch's Bargain, AD_10)": ("slingshot",),   # needs the Slingshot, Wall Sling isn't enough
     "Gravenvalley: Trinket Slot (AD_03)": ("climb_s",),                  # Climb + Slingshot, or Soar
     # AP_28: Wind Ride + Hover, plus Climb + Slingshot or Soar
-    "The Drains: Elevator Part (AP_28)": ("ap28",), "The Drains: Big Vessel (AP_28)": ("ap28",),
+    "The Drains: Elevator Part (AP_28)": ("ap28",),
+    "The Drains: Big Vessel (AP_28)": ("ap28",),
     "The Drains: Vessel (AP_28)": ("ap28",),
 }
 
@@ -533,24 +632,27 @@ _add_tags(("The Bog: Vessel (AB_38 #1)", "The Bog: Vessel (AB_38 #2)", "The Bog:
 
 # Checks reached in a different region than their area/room default (castle checks
 # gettable with Climb alone, outside the Soar/Slingshot part).
-LOCATION_REGION = {"Desiccated Castle: Big Vessel (AC_04)": "Midnight Drench West",
-                   "Desiccated Castle: Vessel (AC_04)": "Midnight Drench West",   # same side as AC_02 (Willow's)
-                   # reached from Midnight Drench (AL_37 -> AC_08 -> AC_07) with Climb + Wall Sling + Hover
-                   "Desiccated Castle: Spirit (AC_07)": "Midnight Drench",
-                   "Desiccated Castle: Big Vessel (AC_08)": "Midnight Drench",
-                   "Desiccated Castle: Burnt Shoelace": "Desiccated Castle Lower",
-                   # AC_02 slot: the gate to AC_03/AC_04 has its levers on the AC_02 side, so only from Willow's side
-                   # (AL_08 -> AC_01 -> AC_02), which needs the Drains elevator
-                   "Desiccated Castle: Trinket Slot (AC_02)": "Midnight Drench West",
-                   # AT_22/AT_23: right where the Food chase down the Well drops you in the Bog
-                   "Burial Vault: Vessel (AT_22)": "The Bog", "Burial Vault: Golden Needle": "The Bog",
-                   # the AC_02 side of the castle gates: only from Willow's side (the Drains elevator)
-                   "Desiccated Castle: Lever (AC_03 #2)": "Midnight Drench West",
-                   "Desiccated Castle: Lever (AC_05 #1)": "Midnight Drench West",
-                   # AH_05 trinket: from the lower part of the cabin with the Slingshot (intended way)
-                   "Hunter's Cabin: Trinket (AH_05)": "Hunter's Cabin",
-                   # behind the Forest King
-                   "Autumn Forest: Page (The Dollmaker, AF_34)": "Forest King"}
+LOCATION_REGION = {
+    "Desiccated Castle: Big Vessel (AC_04)": "Midnight Drench West",
+    "Desiccated Castle: Vessel (AC_04)": "Midnight Drench West",   # same side as AC_02 (Willow's)
+    # reached from Midnight Drench (AL_37 -> AC_08 -> AC_07) with Climb + Wall Sling + Hover
+    "Desiccated Castle: Spirit (AC_07)": "Midnight Drench",
+    "Desiccated Castle: Big Vessel (AC_08)": "Midnight Drench",
+    "Desiccated Castle: Burnt Shoelace": "Desiccated Castle Lower",
+    # AC_02 slot: the gate to AC_03/AC_04 has its levers on the AC_02 side, so only from Willow's side
+    # (AL_08 -> AC_01 -> AC_02), which needs the Drains elevator
+    "Desiccated Castle: Trinket Slot (AC_02)": "Midnight Drench West",
+    # AT_22/AT_23: right where the Food chase down the Well drops you in the Bog
+    "Burial Vault: Vessel (AT_22)": "The Bog",
+    "Burial Vault: Golden Needle": "The Bog",
+    # the AC_02 side of the castle gates: only from Willow's side (the Drains elevator)
+    "Desiccated Castle: Lever (AC_03 #2)": "Midnight Drench West",
+    "Desiccated Castle: Lever (AC_05 #1)": "Midnight Drench West",
+    # AH_05 trinket: from the lower part of the cabin with the Slingshot (intended way)
+    "Hunter's Cabin: Trinket (AH_05)": "Hunter's Cabin",
+    # behind the Forest King
+    "Autumn Forest: Page (The Dollmaker, AF_34)": "Forest King",
+}
 
 PICKUP_LOCATIONS: dict[str, LocData] = {}
 for i, (area, label, key, room, kind, tags) in enumerate(PICKUPS):
@@ -632,14 +734,23 @@ for name, data in ITEMS.items():
     ITEM_GROUPS.setdefault(data.group, set()).add(name)
 # rooms of named locations (for lever requirements)
 NAMED_ROOMS = {
-    "Hunter's Cabin: Slingshot Egg": "AH_08", "The Bog: Climb Egg": "AB_29", "The Drains: Wind Ride Egg": "AP_12",
-    "Desiccated Castle: Hover Egg": "AC_33", "Night Garden: Tent Travel": "AN_02",
-    "Dollmaker's House: Magda (Wall Sling)": "AU_27", "Queen's Castle: Soar (Trinket Door)": "AQ_44",
-    "Queen's Castle: Mysterious Markings": "AQ_45", "Queen's Castle: The Queen's Coin": "AQ_41",
-    "Midnight Drench: Golden Feather (Willow's Friends)": "AL_01", "Midnight Drench: Golden Feather (Seven Sons)": "AL_37",
-    "Webdrench Inn: Golden Feather (Inn Exit)": "AL_38", "Lookout Tower: Golden Feather (Starsinger)": "AG_32",
-    "Autumn Forest: Golden Feather (Forest King)": "AF_34", "Dollmaker's House: Spirit Fragment": "AU_53",
-    "Autumn Forest: Spirit Fragment": "AF_52", "Desiccated Castle: Spirit Fragment": "AC_52",
+    "Hunter's Cabin: Slingshot Egg": "AH_08",
+    "The Bog: Climb Egg": "AB_29",
+    "The Drains: Wind Ride Egg": "AP_12",
+    "Desiccated Castle: Hover Egg": "AC_33",
+    "Night Garden: Tent Travel": "AN_02",
+    "Dollmaker's House: Magda (Wall Sling)": "AU_27",
+    "Queen's Castle: Soar (Trinket Door)": "AQ_44",
+    "Queen's Castle: Mysterious Markings": "AQ_45",
+    "Queen's Castle: The Queen's Coin": "AQ_41",
+    "Midnight Drench: Golden Feather (Willow's Friends)": "AL_01",
+    "Midnight Drench: Golden Feather (Seven Sons)": "AL_37",
+    "Webdrench Inn: Golden Feather (Inn Exit)": "AL_38",
+    "Lookout Tower: Golden Feather (Starsinger)": "AG_32",
+    "Autumn Forest: Golden Feather (Forest King)": "AF_34",
+    "Dollmaker's House: Spirit Fragment": "AU_53",
+    "Autumn Forest: Spirit Fragment": "AF_52",
+    "Desiccated Castle: Spirit Fragment": "AC_52",
 }
 
 
